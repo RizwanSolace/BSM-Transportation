@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect x="1" y="1" width="46" height="46" rx="10" fill="#252b23"/>
+  <rect x="9" y="9" width="4.5" height="30" fill="#ff6737"/>
+  <g>
+    <rect x="17" y="10" width="20" height="12" rx="1.5" fill="#FFFFFF"/>
+    <path d="M31 13.5 34.5 16 31 18.5" fill="none" stroke="#252b23" stroke-width="2.4" stroke-linecap="square"/>
+    <line x1="17" y1="13" x2="37" y2="13" stroke="#252b23" stroke-width="1" opacity="0.35"/>
+    <line x1="17" y1="19" x2="37" y2="19" stroke="#252b23" stroke-width="1" opacity="0.35"/>
+  </g>
+  <g>
+    <rect x="17" y="25" width="22" height="14" rx="1.5" fill="#FFFFFF"/>
+    <path d="M32.5 29.5 36.5 32 32.5 34.5" fill="none" stroke="#252b23" stroke-width="2.4" stroke-linecap="square"/>
+    <line x1="17" y1="29" x2="39" y2="29" stroke="#252b23" stroke-width="1" opacity="0.35"/>
+    <line x1="17" y1="35" x2="39" y2="35" stroke="#252b23" stroke-width="1" opacity="0.35"/>
+  </g>
+</svg>
