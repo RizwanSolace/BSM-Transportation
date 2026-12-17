@@ -5,8 +5,8 @@ import { Link } from 'react-router-dom';
 const projects = [
   {
     title: 'One pickup, several stores',
-    image: '/multi-stop.webp',
-    alt: 'A row of white delivery vans parked at a depot',
+    image: '/freight.jpg',
+    alt: 'Freight trucks lined up on a highway at sunset',
     description: 'When a single warehouse supplies several locations, the receiving hours at each store shape the route. A stop-by-stop manifest gives dispatch the details to plan the run.',
     detail: 'List each address, its receiving contact and the cartons or pallets that belong at that stop.',
     service: 'Explore distribution services',
@@ -37,7 +37,7 @@ export default function ShippingProjects() {
       <div className="eyebrow"><span className="slash"/> Business deliveries</div>
       <h2 id="projects-title">Plan a larger move<span>.</span></h2>
       <div className="project-pair">{projects.map(project => <article key={project.href}>
-        <img src={project.image} alt={project.alt} loading="lazy" decoding="async"/>
+        <img className="project-story-image" src={project.image} alt={project.alt} loading="lazy" decoding="async"/>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <p className="project-tip"><strong>What to send dispatch</strong>{project.detail}</p>

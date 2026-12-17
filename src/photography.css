@@ -7,6 +7,7 @@
   height: 100%;
   object-fit: cover;
 }
+.project-story-image { object-position: center top; }
 .card-photo img { transition: transform .55s ease; }
 .photo-card:is(:hover,:focus-visible) .card-photo img { transform: scale(1.045); }
 .photo-card .card-tools { margin-bottom: 14px; }
