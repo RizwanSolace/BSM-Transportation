@@ -1,5 +1,5 @@
-﻿import { useEffect, useRef, useState } from 'react';
-import { MapPin, Pause, Play } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
 
 export default function BannerFilm() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -54,6 +54,5 @@ export default function BannerFilm() {
       aria-label={playing ? 'Pause background video' : 'Play background video'}>
       {playing ? <Pause size={15}/> : <Play size={15}/>}
     </button>}
-    <figcaption><div><small>Freight &amp; courier</small><strong><MapPin size={17}/> Milwaukee, WI</strong></div><span className="barcode" aria-hidden="true"/></figcaption>
   </figure>;
 }

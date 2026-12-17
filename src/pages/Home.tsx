@@ -1,11 +1,12 @@
-﻿import BannerFilm from '@/components/BannerFilm';
+import ShippingProjects from '@/components/ShippingProjects';
+import BannerFilm from '@/components/BannerFilm';
 import LaneExplorer from '@/components/LaneExplorer';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Boxes, ClipboardList, PackageCheck, Route, Truck } from 'lucide-react';
 import Waybill from '@/components/Waybill';
 import { SERVICES } from '@/data/services';
 
-const lanes = ['Milwaukee', 'Madison', 'Chicago', 'Green Bay', 'Indianapolis', 'Minneapolis'];
+const lanes = ['Milwaukee, WI', 'Madison, WI', 'Chicago, IL', 'Green Bay, WI', 'Indianapolis, IN', 'Minneapolis, MN'];
 const prep = [
   ['What should I measure?', 'For each piece, record the length, width, height and packed weight. Include the pallet or crate in your measurements.'],
   ['What if there is no loading dock?', 'Tell dispatch whether a liftgate, stair carry or inside delivery is needed at either end. Include door widths for large appliances and furniture.'],
@@ -23,10 +24,10 @@ export default function Home() {
         <div className="actions"><Link className="primary-btn" to="/quote">Request a rate <ArrowUpRight size={18}/></Link><a className="text-btn" href="#services">Explore services <ArrowDownRight size={16}/></a></div>
       </div>
       <BannerFilm/>
-    </section>
     <section className="lane-band" aria-label="Regular freight lanes"><div className="shell lane-inner">
       <strong><Route size={18}/> Regular lanes</strong><ul>{lanes.map(city=><li key={city}>{city}</li>)}</ul>
     </div></section>
+    </section>
     <section className="shell services-overview" id="services">
       <div className="eyebrow"><span className="slash"/> Our services</div>
       <div className="section-head"><h2>What we move<span>.</span></h2><Link className="text-btn" to="/services">View all services <ArrowUpRight size={16}/></Link></div>
@@ -41,6 +42,7 @@ export default function Home() {
       <div className="faqs">{prep.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div>
       <div><Waybill stamped={false} onSubmit={draft=>navigate('/quote',{state:{draft}})}/></div>
     </div></section>
+    <ShippingProjects/>
     <section className="shell closing"><div><div className="eyebrow"><span className="slash"/> BSM Transportation</div><h2>Meet your carrier<span>.</span></h2></div><Link className="text-btn" to="/about">About the team <ArrowRight size={17}/></Link></section>
   </main>;
 }
