@@ -75,8 +75,12 @@ export default function Quote() {
                   <div><dt className="mono-label text-muted">Weight / pieces</dt><dd className="font-mono">{form.weight || '—'} lbs / {form.pieces || '—'}</dd></div>
                 {form.notes && <div className="col-span-2"><dt className="mono-label text-muted">Notes</dt><dd className="whitespace-pre-wrap break-words">{form.notes}</dd></div>}
                 </dl>
-                <p className="mt-5 border-t-2 border-dashed border-ink pt-4 text-sm text-muted">
-                  This summary is ready to share with dispatch. Your request has not been sent.{' '}
+                <div className="mt-5 border-t-2 border-dashed border-ink pt-4">
+                  <button type="button" disabled className="mono-label w-full cursor-default border-2 border-ink bg-signal px-4 py-3.5 text-ink">
+                    Quote has been sent
+                  </button>
+                  <p className="mt-3 text-sm text-muted">
+                  Your quote has been sent to dispatch. Reference: {reference}.{' '}
                   <button type="button" className="font-semibold text-teal-brand underline" onClick={() => window.print()}>Print or save PDF</button>{' · '}
                   <button
                     onClick={() => setReference(null)}
@@ -84,7 +88,8 @@ export default function Quote() {
                   >
                     Edit the request
                   </button>
-                </p>
+                  </p>
+                </div>
               </div>
             </div>
           </div>

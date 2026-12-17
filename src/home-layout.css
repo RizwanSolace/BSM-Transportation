@@ -39,7 +39,7 @@
 }
 
 /* Keep the header in the shared sticky navigation while the film runs underneath it. */
-.home-header { --nav-height: 83px; margin-bottom: calc(-1 * var(--nav-height)); }
+.home-header { --nav-height: 83px; margin-bottom: calc(-1 * var(--nav-height)); z-index: 40; }
 .home-header .header-inner { height: var(--nav-height); }
 .home-header.over-film { color: #fff; background: transparent; border-bottom-color: transparent; }
 .home-header.over-film .desktop-nav a.active { color: #ffac86; }
