@@ -1,5 +1,4 @@
-import { servicePhotos } from '@/data/servicePhotos';
-import BannerFilm from '@/components/BannerFilm';
+﻿import BannerFilm from '@/components/BannerFilm';
 import LaneExplorer from '@/components/LaneExplorer';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Boxes, ClipboardList, PackageCheck, Route, Truck } from 'lucide-react';
@@ -32,9 +31,9 @@ export default function Home() {
       <div className="eyebrow"><span className="slash"/> Our services</div>
       <div className="section-head"><h2>What we move<span>.</span></h2><Link className="text-btn" to="/services">View all services <ArrowUpRight size={16}/></Link></div>
       <div className="service-cards">{[
-        {i:0, photo:servicePhotos.LTL, icon:Boxes, title:'Palletized freight', text:'Scheduled Midwest lanes for crated goods and pallets that need less than a full trailer.'},
-        {i:1, photo:servicePhotos.APP, icon:PackageCheck, title:'Home delivery', text:'Appliances carried inside and installed, with a delivery window confirmed by phone.'},
-        {i:3, photo:servicePhotos.ODD, icon:Truck, title:'On-demand courier', text:'Point-to-point delivery for time-sensitive shipments across Milwaukee and Wisconsin.'}
+        {i:0, photo:{src:'/pallet.webp', alt:'Forklift operator moving a wrapped load'}, icon:Boxes, title:'Palletized freight', text:'Scheduled Midwest lanes for crated goods and pallets that need less than a full trailer.'},
+        {i:1, photo:{src:'/appliances.webp', alt:'Laundry appliances installed in a home utility room'}, icon:PackageCheck, title:'Home delivery', text:'Appliances carried inside and installed, with a delivery window confirmed by phone.'},
+        {i:3, photo:{src:'/courier.webp', alt:'Courier handling parcels at a delivery van'}, icon:Truck, title:'On-demand courier', text:'Point-to-point delivery for time-sensitive shipments across Milwaukee and Wisconsin.'}
       ].map(({i,photo,icon: Icon,title,text})=><Link key={i} className="service-card photo-card" to={'/services#'+SERVICES[i].code.toLowerCase()}><div className="card-photo"><img {...photo} loading="lazy" decoding="async"/></div><div className="card-tools"><Icon size={29} strokeWidth={1.6}/><small>{SERVICES[i].code}</small></div><h3>{title}</h3><p>{text}</p><ArrowUpRight className="card-arrow" size={18}/></Link>)}</div>
     </section>
     <LaneExplorer/>
@@ -45,4 +44,5 @@ export default function Home() {
     <section className="shell closing"><div><div className="eyebrow"><span className="slash"/> BSM Transportation</div><h2>Meet your carrier<span>.</span></h2></div><Link className="text-btn" to="/about">About the team <ArrowRight size={17}/></Link></section>
   </main>;
 }
+
 
