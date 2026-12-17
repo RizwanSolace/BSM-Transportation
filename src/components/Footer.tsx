@@ -57,7 +57,7 @@ export default function Footer() {
 
       <div className="border-t border-ice/15">
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 md:flex-row md:items-center md:justify-between">
-          <p className="mono-label text-ice/50">&copy; {new Date().getFullYear()} BSM Transportation LLC</p>
+          <p className="mono-label text-ice/50">&copy; {new Date().getFullYear()} Lirio Transportation LLC</p>
           <p className="mono-label text-ice/50">Freight &middot; Courier &middot; Milwaukee</p>
         </div>
       </div>

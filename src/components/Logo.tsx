@@ -8,7 +8,7 @@ const SIGNAL = '#ff6737';
 
 export function LogoMark({ size = 44, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" className={className} role="img" aria-label="BSM Transportation mark">
+    <svg width={size} height={size} viewBox="0 0 48 48" className={className} role="img" aria-label="Lirio Transportation mark">
       <rect x="1" y="1" width="46" height="46" rx="10" fill={TEAL} stroke="none" />
       <rect x="9" y="9" width="4.5" height="30" fill={SIGNAL} />
       {/* upper crate: smaller, top of the B */}
@@ -41,7 +41,7 @@ export default function Logo({ variant = 'light', className = '' }: LogoProps) {
           className="font-display font-black text-3xl leading-none tracking-wide"
           style={{ color: text }}
         >
-          BSM
+          Lirio
         </span>
         <span
           className="mono-label"

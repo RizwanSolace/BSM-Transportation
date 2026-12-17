@@ -20,7 +20,7 @@ const EMPTY: QuoteForm = {
 };
 
 function makeReference() {
-  return `BSM-${Math.floor(1000 + Math.random() * 9000)}`;
+  return `LIRIO-${Math.floor(1000 + Math.random() * 9000)}`;
 }
 
 export default function Quote() {
@@ -58,7 +58,7 @@ export default function Quote() {
                 <span className="font-display text-xl font-extrabold tracking-widest text-surface">
                   SHIPMENT SUMMARY
                 </span>
-                <span className="mono-label text-signal">BSM-MKE</span>
+                <span className="mono-label text-signal">LIRIO-MKE</span>
               </div>
               <div className="px-4 py-5">
                 <div className="flex items-baseline justify-between">
@@ -94,7 +94,7 @@ export default function Quote() {
               <span className="font-display text-xl font-extrabold tracking-widest text-surface">
                 SHIPMENT DETAILS
               </span>
-              <span className="mono-label text-signal">BSM-MKE / NEW</span>
+              <span className="mono-label text-signal">LIRIO-MKE / NEW</span>
             </div>
 
             <div className="grid grid-cols-1 gap-x-6 gap-y-5 px-4 pb-6 pt-5 sm:grid-cols-2">

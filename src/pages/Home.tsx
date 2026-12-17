@@ -43,7 +43,7 @@ export default function Home() {
       <div><Waybill stamped={false} onSubmit={draft=>navigate('/quote',{state:{draft}})}/></div>
     </div></section>
     <ShippingProjects/>
-    <section className="shell closing"><div><div className="eyebrow"><span className="slash"/> BSM Transportation</div><h2>Meet your carrier<span>.</span></h2></div><Link className="text-btn" to="/about">About the team <ArrowRight size={17}/></Link></section>
+    <section className="shell closing"><div><div className="eyebrow"><span className="slash"/> Lirio Transportation</div><h2>Meet your carrier<span>.</span></h2></div><Link className="text-btn" to="/about">About the team <ArrowRight size={17}/></Link></section>
   </main>;
 }
 

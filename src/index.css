@@ -5,8 +5,8 @@
 :root {
   --c-teal: #0B5C66;
   --c-deep: #0C2A31;
-  --c-ice: #E8EEF0;
-  --c-surface: #F7FAFB;
+  --c-ice: #FAF9F6;
+  --c-surface: #FFFFFF;
   --c-ink: #0F232B;
   --c-signal: #F2B705;
   --c-muted: #46585F;
@@ -114,7 +114,7 @@ select.field-line {
   border-top: 2px dashed var(--c-signal);
 }
 @font-face{font-family:Barlow Condensed;src:url('/barlow-condensed-800.ttf') format('truetype');font-weight:800 900;font-display:swap}
-:root{--c-ice:#fff;--c-surface:#fff;--c-ink:#20251f;--c-deep:#242b23;--c-muted:#555d52;--c-line:#d1d2c6;--c-teal:#ab3c18;--c-signal:#ff6534;--c-paper-shadow:#d6d7ca}
+:root{--c-ice:#FAF9F6;--c-surface:#fff;--c-ink:#20251f;--c-deep:#242b23;--c-muted:#555d52;--c-line:#d1d2c6;--c-teal:#ab3c18;--c-signal:#ff6534;--c-paper-shadow:#d6d7ca}
 .dark{--c-ice:#1a201b;--c-surface:#242c25;--c-ink:#f6f5ed;--c-muted:#c0c6b9;--c-line:#495348;--c-teal:#ff855c;--c-deep:#131913;--c-paper-shadow:#323c32}
 body{font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.font-display{font-family:'Barlow Condensed',Impact,sans-serif;letter-spacing:-.025em}

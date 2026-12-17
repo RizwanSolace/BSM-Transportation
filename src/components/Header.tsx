@@ -22,7 +22,7 @@ export default function Header({dark,onToggleTheme}:{dark:boolean;onToggleTheme:
   }, [home]);
   const overlay = home && overFilm;
   return <header className={`site-header${home ? ' home-header' : ''}${overlay ? ' over-film' : ''}`}><div className="shell header-inner">
-    <Link to="/" onClick={()=>setOpen(false)} aria-label="BSM Transportation home"><Logo variant={overlay ? 'reversed' : 'light'}/></Link>
+    <Link to="/" onClick={()=>setOpen(false)} aria-label="Lirio Transportation home"><Logo variant={overlay ? 'reversed' : 'light'}/></Link>
     <nav className="desktop-nav" aria-label="Primary">{links.map(([url,name])=><NavLink key={url} to={url} end>{name}</NavLink>)}</nav>
     <div className="header-actions"><button className="theme-btn" onClick={onToggleTheme} aria-label={dark?'Use light theme':'Use dark theme'}>{dark?<Sun size={17}/>:<Moon size={17}/>}</button>
       <Link className="primary-btn" to="/quote" onClick={()=>setOpen(false)}>Get a quote <ArrowUpRight size={15}/></Link>

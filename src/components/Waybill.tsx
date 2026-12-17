@@ -52,7 +52,7 @@ export default function Waybill({ initial, onSubmit, stamped = true }: WaybillPr
           <span className="font-display text-xl font-extrabold tracking-widest text-surface">
             WAYBILL
           </span>
-          <span className="mono-label text-signal">BSM-MKE / NEW</span>
+          <span className="mono-label text-signal">LIRIO-MKE / NEW</span>
         </div>
 
         <div className="grid grid-cols-2 gap-x-4 gap-y-4 px-4 pb-5 pt-4">
