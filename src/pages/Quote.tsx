@@ -164,7 +164,7 @@ export default function Quote() {
 
       {/* Dispatch desk */}
       <aside className="md:pt-14" aria-label="Dispatch and preparation guidance">
-        <div className="quote-guide"><div className="eyebrow"><ClipboardCheck size={17}/> Preparation notes</div><h2>Your shipping brief</h2>
+        <div className="quote-guide"><img className="quote-photo" src="/packing.webp" alt="Hands sealing a shipping carton with packing tape" loading="lazy" decoding="async"/><div className="eyebrow"><ClipboardCheck size={17}/> Preparation notes</div><h2>Your shipping brief</h2>
           <p aria-live="polite" key={form.service}>{serviceGuide?.prepare || 'Choose a service to see what dispatch needs for this shipment. Start with a piece count, packed weight and the two ZIP codes.'}</p>
           <details><summary>What does the rate depend on?</summary><p>Distance, freight size, weight and handling all affect the rate. Mention extra stops, inside placement or time restrictions when preparing your request.</p></details>
           <details><summary>How do I share this request?</summary><p>Review the completed form, then print the summary or save it as a PDF. Share that copy with your dispatch contact to confirm pricing and availability.</p></details>

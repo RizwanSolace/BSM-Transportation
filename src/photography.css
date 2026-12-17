@@ -1,0 +1,31 @@
+.card-photo, .catalog-photo { overflow: hidden; }
+.photo-card { --card-pad: 25px; padding: 0 var(--card-pad) 25px; overflow: hidden; }
+.card-photo { margin-inline: calc(-1 * var(--card-pad)); margin-bottom: 20px; aspect-ratio: 1.95; }
+.card-photo img, .catalog-photo img, .handoff-story > img, .quote-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-photo img { transition: transform .55s ease; }
+.photo-card:is(:hover,:focus-visible) .card-photo img { transform: scale(1.045); }
+.photo-card .card-tools { margin-bottom: 14px; }
+.photo-card .card-arrow { position: static; margin-top: 16px; }
+.catalog section { grid-template-columns: minmax(150px,.62fr) 1.1fr 1fr; }
+.catalog-photo { position: relative; align-self: start; aspect-ratio: 1.5; border-radius: 4px; }
+.catalog-photo figcaption { position: absolute; left: 12px; bottom: 12px; background: #1b271e; color: #fff8ea; padding: 7px 10px; border-radius: 2px; }
+.handoff-story { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 5%; margin-top: 28px; }
+.handoff-story > img { min-height: 0; height: 100%; max-height: 520px; border-radius: 5px; }
+.handoff-story ol { display: flex; flex-direction: column; gap: 20px; margin: 0; }
+.handoff-story li { display: grid; grid-template-columns: 54px 1fr; gap: 4px 10px; }
+.handoff-story h3 { margin: 3px 0; }
+.handoff-story p { grid-column: 2; }
+.quote-guide { overflow: hidden; }
+.quote-guide .quote-photo { width: calc(100% + 50px); max-width: none; height: auto; aspect-ratio: 2.25; margin: -25px -25px 22px; }
+@media (max-width: 700px) {
+  .photo-card { --card-pad: 21px; }
+  .catalog section, .handoff-story { grid-template-columns: 1fr; }
+  .catalog-photo, .handoff-story > img { aspect-ratio: 2; }
+  .handoff-story { gap: 22px; }
+  .handoff-story > img { height: auto; }
+}

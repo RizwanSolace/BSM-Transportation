@@ -1,3 +1,4 @@
+import { servicePhotos } from '@/data/servicePhotos';
 import ServiceFinder from '@/components/ServiceFinder';
 import { shippingGuide, type ServiceCode } from '@/data/shippingGuide';
 import { Link } from 'react-router-dom';
@@ -10,6 +11,6 @@ export default function Services() {
       <nav className="catalog-nav" aria-label="Jump to a service">{SERVICES.map(s=><a key={s.code} href={'#'+s.code.toLowerCase()}>{s.code}</a>)}</nav>
     </section>
     <ServiceFinder/>
-    <div className="catalog">{SERVICES.map(s=><section key={s.code} id={s.code.toLowerCase()}><span className="eyebrow">{s.code}</span><div><h2>{s.name}</h2><p>{s.description}</p><details className="handling-tip"><summary>What to have ready</summary><p>{shippingGuide[s.code as ServiceCode].prepare}</p></details></div><div><ul>{s.bullets.map(b=><li key={b}><Check size={16}/>{b}</li>)}</ul><Link className="text-btn" to="/quote" state={{draft:{service:s.code+' — '+s.name}}}>Quote this service <ArrowUpRight size={16}/></Link></div></section>)}</div>
+    <div className="catalog">{SERVICES.map(s=><section key={s.code} id={s.code.toLowerCase()}><figure className="catalog-photo"><img {...servicePhotos[s.code as ServiceCode]} loading="lazy" decoding="async"/><figcaption className="eyebrow">{s.code}</figcaption></figure><div><h2>{s.name}</h2><p>{s.description}</p><details className="handling-tip"><summary>What to have ready</summary><p>{shippingGuide[s.code as ServiceCode].prepare}</p></details></div><div><ul>{s.bullets.map(b=><li key={b}><Check size={16}/>{b}</li>)}</ul><Link className="text-btn" to="/quote" state={{draft:{service:s.code+' — '+s.name}}}>Quote this service <ArrowUpRight size={16}/></Link></div></section>)}</div>
   </main>;
 }

@@ -1,3 +1,4 @@
+﻿import { useScrollMotion } from '@/hooks/useScrollMotion';
 import { Route, Routes } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -9,6 +10,7 @@ import ScrollToTop from '@/components/ScrollToTop';
 import { useTheme } from '@/hooks/useTheme';
 
 export default function App() {
+  useScrollMotion();
   const { dark, toggle } = useTheme();
 
   return (
@@ -27,3 +29,4 @@ export default function App() {
     </div>
   );
 }
+

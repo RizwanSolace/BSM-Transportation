@@ -1,6 +1,8 @@
+import { servicePhotos } from '@/data/servicePhotos';
+import BannerFilm from '@/components/BannerFilm';
 import LaneExplorer from '@/components/LaneExplorer';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Boxes, ClipboardList, Crosshair, MapPin, PackageCheck, Route, Truck } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Boxes, ClipboardList, PackageCheck, Route, Truck } from 'lucide-react';
 import Waybill from '@/components/Waybill';
 import { SERVICES } from '@/data/services';
 
@@ -17,15 +19,11 @@ export default function Home() {
     <section className="hero film-hero">
       <div className="hero-copy">
         <div className="eyebrow"><span className="status-dot" /> Milwaukee, Wisconsin</div>
-        <h1>Milwaukee<br/><em>in motion.</em></h1>
+        <h1><b className="title-mask"><b>Milwaukee</b></b>{' '}<b className="title-mask"><em>in motion.</em></b></h1>
         <p>Regional freight, local courier runs and final-mile delivery. One Milwaukee dispatcher, from pickup to proof of delivery.</p>
         <div className="actions"><Link className="primary-btn" to="/quote">Request a rate <ArrowUpRight size={18}/></Link><a className="text-btn" href="#services">Explore services <ArrowDownRight size={16}/></a></div>
       </div>
-      <figure className="hero-photo">
-        <img src="/freight.jpg" alt="A convoy of freight trucks rounding a highway bend in evening light" fetchPriority="high"/>
-        <div className="photo-top"><span><i/> On the road</span><Crosshair size={18}/></div>
-        <figcaption><div><small>Freight &amp; courier</small><strong><MapPin size={17}/> Milwaukee, WI</strong></div><span className="barcode" aria-hidden="true"/></figcaption>
-      </figure>
+      <BannerFilm/>
     </section>
     <section className="lane-band" aria-label="Regular freight lanes"><div className="shell lane-inner">
       <strong><Route size={18}/> Regular lanes</strong><ul>{lanes.map(city=><li key={city}>{city}</li>)}</ul>
@@ -34,10 +32,10 @@ export default function Home() {
       <div className="eyebrow"><span className="slash"/> Our services</div>
       <div className="section-head"><h2>What we move<span>.</span></h2><Link className="text-btn" to="/services">View all services <ArrowUpRight size={16}/></Link></div>
       <div className="service-cards">{[
-        {i:0, icon:Boxes, title:'Palletized freight', text:'Scheduled Midwest lanes for crated goods and pallets that need less than a full trailer.'},
-        {i:1, icon:PackageCheck, title:'Home delivery', text:'Appliances carried inside and installed, with a delivery window confirmed by phone.'},
-        {i:3, icon:Truck, title:'On-demand courier', text:'Point-to-point delivery for time-sensitive shipments across Milwaukee and Wisconsin.'}
-      ].map(({i,icon: Icon,title,text})=><Link key={i} className="service-card" to={'/services#'+SERVICES[i].code.toLowerCase()}><div className="card-tools"><Icon size={29} strokeWidth={1.6}/><small>{SERVICES[i].code}</small></div><h3>{title}</h3><p>{text}</p><ArrowUpRight className="card-arrow" size={18}/></Link>)}</div>
+        {i:0, photo:servicePhotos.LTL, icon:Boxes, title:'Palletized freight', text:'Scheduled Midwest lanes for crated goods and pallets that need less than a full trailer.'},
+        {i:1, photo:servicePhotos.APP, icon:PackageCheck, title:'Home delivery', text:'Appliances carried inside and installed, with a delivery window confirmed by phone.'},
+        {i:3, photo:servicePhotos.ODD, icon:Truck, title:'On-demand courier', text:'Point-to-point delivery for time-sensitive shipments across Milwaukee and Wisconsin.'}
+      ].map(({i,photo,icon: Icon,title,text})=><Link key={i} className="service-card photo-card" to={'/services#'+SERVICES[i].code.toLowerCase()}><div className="card-photo"><img {...photo} loading="lazy" decoding="async"/></div><div className="card-tools"><Icon size={29} strokeWidth={1.6}/><small>{SERVICES[i].code}</small></div><h3>{title}</h3><p>{text}</p><ArrowUpRight className="card-arrow" size={18}/></Link>)}</div>
     </section>
     <LaneExplorer/>
     <section className="prepare"><div className="shell prepare-grid"><div><div className="eyebrow"><ClipboardList size={16}/> Shipper’s guide</div><h2>Before pickup<span>.</span></h2><p>A few details help dispatch match your load to the right truck and crew.</p>
@@ -47,3 +45,4 @@ export default function Home() {
     <section className="shell closing"><div><div className="eyebrow"><span className="slash"/> BSM Transportation</div><h2>Meet your carrier<span>.</span></h2></div><Link className="text-btn" to="/about">About the team <ArrowRight size={17}/></Link></section>
   </main>;
 }
+

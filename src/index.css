@@ -1,4 +1,4 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -167,12 +167,6 @@ main:not(:has(.hero))>section:first-child{animation:arrive .6s both}.paper{borde
 .finder{background:var(--c-deep);color:#fff9e9;border-radius:6px;padding:clamp(22px,4vw,58px);margin-bottom:28px}.finder .eyebrow{color:#ff9a72}.finder label{display:block;font-size:14px;margin:17px 0 7px}.finder select{background:#f9f8ef;color:#20251f;width:100%;max-width:450px;border-radius:3px;padding:12px}.finder-result{border-left:2px solid #fd7643;padding-left:24px}.finder-result h3{font-size:clamp(30px,3.2vw,48px);margin:12px 0}.finder-result p{color:#d9dfd2;line-height:1.6}.finder-result a{margin-top:15px}
 .handling-tip,.quote-guide details{margin-top:16px;font-size:14px}.handling-tip summary,.quote-guide summary{font-weight:700;cursor:pointer}.handling-tip p,.quote-guide details p{margin-top:8px}.about-intro{padding-bottom:clamp(40px,5vw,75px)}.about-intro img{width:100%;aspect-ratio:1.9;object-fit:cover;border-radius:5px}
 .handoffs ol{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:30px}.handoffs li{border-top:1px solid #7a8976;padding-top:15px}.step-number{font:800 45px/1 'Barlow Condensed',Impact,sans-serif;color:#ff9367}.handoffs h3,.quote-guide h2{font-size:32px;margin:12px 0 8px}.handoffs p{font-size:15px}.quote-guide{background:var(--c-deep);color:#f6f6ec;border-radius:5px;padding:25px;margin-bottom:20px}.quote-guide .eyebrow{color:#ff9a72}.quote-guide p{color:#dbe1d4;line-height:1.6;font-size:14px}.quote-guide details{border-top:1px solid #647061;padding-top:12px}
-@supports(animation-timeline:view()){
-  @media(prefers-reduced-motion:no-preference){
-    .service-card,.lane-ticket,.handoffs li,.catalog section,.prepare-grid{animation:scroll-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-    @keyframes scroll-arrive{from{opacity:.6;translate:0 20px}to{opacity:1;translate:0 0}}
-  }
-}
 @media(max-width:700px){
   .film-hero{padding:35px 5% 230px;min-height:auto}.film-hero .hero-copy{width:100%}.film-hero h1{font-size:clamp(75px,17vw,110px)}
   .film-hero .hero-photo{inset:30% 0 0}.film-hero .hero-photo img{object-position:50% 65%}
@@ -181,3 +175,77 @@ main:not(:has(.hero))>section:first-child{animation:arrive .6s both}.paper{borde
   .network-layout,.finder,.about-intro,.handoffs ol{grid-template-columns:1fr;gap:26px}.ticket-route strong{font-size:30px}.finder-result{padding-left:16px}.about-intro img{aspect-ratio:2.1}.handoffs ol{gap:22px}.handoffs li{display:grid;grid-template-columns:42px 1fr;column-gap:15px}.handoffs h3{margin:0}.handoffs p{grid-column:2}
 }
 @media(prefers-reduced-motion:reduce){.film-hero .status-dot,.lane-track i,.finder-result,.quote-guide>p,.ticket-route strong:last-child{animation:none}}
+
+
+.film-hero .banner-film { inset: 0; }
+.banner-film img, .banner-film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.banner-film video { opacity: 0; transition: opacity .6s; }
+.banner-film video.has-frame { opacity: 1; }
+.film-hero .banner-film:after {
+  background: linear-gradient(90deg, #101b17f5, #101b17d9 32%, #101b1755 59%, transparent 82%),
+    linear-gradient(0deg, #10191280, transparent 40%);
+}
+.film-control {
+  position: absolute;
+  right: 5%;
+  top: 7%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffffa6;
+  color: white;
+  background: #101b17bb;
+}
+.film-control:hover { background: #17221c; }
+.title-mask, .title-mask > * { display: block; }
+.title-mask { overflow: hidden; padding-block: .055em; margin-block: -.055em; }
+.service-card:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--c-signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s;
+}
+.service-card:is(:hover,:focus-visible):after { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .film-hero .hero-copy { animation: none; }
+  .title-mask > * { animation: headline-in .85s cubic-bezier(.16,1,.3,1) both; }
+  .title-mask:nth-child(2) > * { animation-delay: .16s; }
+  .film-hero .eyebrow, .film-hero .hero-copy > p, .film-hero .actions, .banner-film figcaption {
+    animation: scene-enter .8s cubic-bezier(.22,.75,.24,1) both;
+  }
+  .film-hero .hero-copy > p { animation-delay: .28s; }
+  .film-hero .actions { animation-delay: .42s; }
+  .banner-film figcaption { animation-delay: .6s; }
+  .motion-enter { animation: scene-enter .8s cubic-bezier(.16,.86,.25,1) backwards; }
+  :is(.service-card,.handoffs li):nth-child(2).motion-enter { animation-delay: .1s; }
+  :is(.service-card,.handoffs li):nth-child(3).motion-enter { animation-delay: .2s; }
+  .lane-inner li { animation: lane-arrive .55s ease-out backwards; }
+  .lane-inner li:nth-child(2) { animation-delay: .1s; }
+  .lane-inner li:nth-child(3) { animation-delay: .2s; }
+  .lane-inner li:nth-child(4) { animation-delay: .3s; }
+  .lane-inner li:nth-child(5) { animation-delay: .4s; }
+  .lane-inner li:nth-child(6) { animation-delay: .5s; }
+  .service-card .card-arrow { transition: transform .3s; }
+  .service-card:is(:hover,:focus-visible) .card-arrow { transform: translate(5px,-5px); }
+  details[open] > p { animation: arrive .35s ease-out; }
+  @keyframes headline-in { from { transform: translateY(110%) skewY(5deg); } to { transform: none; } }
+  @keyframes scene-enter { from { opacity: 0; translate: 0 38px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes lane-arrive { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 700px) {
+  .film-hero .banner-film:after { background: linear-gradient(180deg,#101b17ef,#101b17db 49%,#101b1726 78%,#101b1777); }
+  .film-control { top: auto; bottom: 5%; left: 5%; }
+}
