@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
 
 export default function BannerFilm() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [enabled, setEnabled] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const [started, setStarted] = useState(false);
 
@@ -48,11 +46,6 @@ export default function BannerFilm() {
     <video ref={videoRef} src={enabled || started ? '/freight-loop.mp4' : undefined}
       loop muted playsInline preload="none" aria-hidden="true"
       className={started && !failed ? 'has-frame' : ''}
-      onPlaying={() => { setPlaying(true); setStarted(true); }}
-      onPause={() => setPlaying(false)} onError={() => setFailed(true)}/>
-    {!failed && <button type="button" className="film-control" onClick={() => setEnabled(!playing)}
-      aria-label={playing ? 'Pause background video' : 'Play background video'}>
-      {playing ? <Pause size={15}/> : <Play size={15}/>}
-    </button>}
+      onPlaying={() => setStarted(true)} onError={() => setFailed(true)}/>
   </figure>;
 }

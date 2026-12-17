@@ -24,6 +24,28 @@ export default function Home() {
         <div className="actions"><Link className="primary-btn" to="/quote">Request a rate <ArrowUpRight size={18}/></Link><a className="text-btn" href="#services">Explore services <ArrowDownRight size={16}/></a></div>
       </div>
       <BannerFilm/>
+      <form className="hero-lane-quote" aria-label="Quick quote route" onSubmit={event => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        navigate('/quote', { state: { draft: {
+          pickupZip: String(data.get('from') || ''),
+          deliveryZip: String(data.get('to') || ''),
+          service: String(data.get('service') || ''),
+          weight: '',
+          pieces: '',
+        } } });
+      }}>
+        <span className="mono-label">Start a quote</span>
+        <div className="hero-lane-details">
+          <label>Service<select name="service" defaultValue=""><option value="">Choose service</option>{SERVICES.map(service => <option key={service.code} value={`${service.code} — ${service.name}`}>{service.name}</option>)}</select></label>
+        </div>
+        <div className="hero-lane-fields">
+          <label>From<input name="from" aria-label="From ZIP code" inputMode="numeric" autoComplete="postal-code" placeholder="Pickup ZIP" maxLength={10} required /></label>
+          <span className="hero-lane-arrow" aria-hidden="true">→</span>
+          <label>To<input name="to" aria-label="To ZIP code" inputMode="numeric" placeholder="Delivery ZIP" maxLength={10} required /></label>
+          <button type="submit">Get quote <ArrowUpRight size={16}/></button>
+        </div>
+      </form>
     <section className="lane-band" aria-label="Regular freight lanes"><div className="shell lane-inner">
       <strong><Route size={18}/> Regular lanes</strong><ul>{lanes.map(city=><li key={city}>{city}</li>)}</ul>
     </div></section>
