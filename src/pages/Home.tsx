@@ -65,7 +65,7 @@ export default function Home() {
             <Link key={service.code} className="service-card photo-card" to="/quote"
               state={{ draft: { service: `${service.code} — ${service.name}` } }}>
               <div className="card-photo"><img
-                src={refrigerated ? '/distribution-docks.webp' : '/freight-cartons.webp'}
+                src={refrigerated ? '/reefer-truck.png' : '/freight-cartons.webp'}
                 alt="" loading="lazy" decoding="async"
               /></div>
               <div className="card-tools"><Icon size={29} strokeWidth={1.6} aria-hidden="true"/></div>
