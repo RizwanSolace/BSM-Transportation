@@ -1,7 +1,7 @@
 import ShippingProjects from '@/components/ShippingProjects';
 import BannerFilm from '@/components/BannerFilm';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, ClipboardList, Snowflake, Route, Truck } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Boxes, ClipboardList, PackageCheck, Snowflake, Route, Truck } from 'lucide-react';
 import Waybill from '@/components/Waybill';
 import { SERVICES } from '@/data/services';
 
@@ -11,15 +11,21 @@ const prep = [
   ['Can I plan several deliveries at once?', 'Yes. List each stop, its receiving hours and the pieces going there. Dispatch can plan a multi-stop run from one manifest.'],
 ];
 
+const deliveryServices = [
+  { code: 'LTL', title: 'Palletized freight', photo: '/pallet.webp', icon: Boxes, description: 'Ship crated goods and pallets across the U.S. without booking a full trailer.' },
+  { code: 'APP', title: 'Home delivery', photo: '/appliances.webp', icon: PackageCheck, description: 'Appliances carried inside and installed, with a delivery window confirmed by phone.' },
+  { code: 'ODD', title: 'On-demand courier', photo: '/courier.webp', icon: Truck, description: 'Point-to-point delivery for time-sensitive shipments.' },
+];
+
 export default function Home() {
   const navigate = useNavigate();
   return <main>
     <section className="hero film-hero">
       <div className="hero-copy">
-        <div className="eyebrow"><span className="status-dot" /> Serving all 50 U.S. states</div>
-        <h1><b className="title-mask"><b>Reefer loads.</b></b>{' '}<b className="title-mask"><em>Full truckload.</em></b></h1>
-        <p>Ship temperature-sensitive freight in a refrigerated trailer, or book a full trailer for your load. Get a rate from our nationwide dispatch team.</p>
-        <div className="actions"><Link className="primary-btn" to="/quote">Request a rate <ArrowUpRight size={18}/></Link><a className="text-btn" href="#services">Explore services <ArrowDownRight size={16}/></a></div>
+        <div className="eyebrow"><span className="status-dot" /> Nationwide freight and delivery</div>
+        <h1><b className="title-mask"><b>Freight moves.</b></b>{' '}<b className="title-mask"><em>Deadlines met.</em></b></h1>
+        <p>Move pallets, full truckloads or temperature-sensitive freight with one dependable transportation partner. Our nationwide dispatch team keeps every shipment on schedule.</p>
+        <div className="actions"><Link className="primary-btn" to="/quote">Get a freight quote <ArrowUpRight size={18}/></Link><a className="text-btn" href="#services">Explore services <ArrowDownRight size={16}/></a></div>
       </div>
       <BannerFilm/>
       <form className="hero-lane-quote" aria-label="Quick quote route" onSubmit={event => {
@@ -50,7 +56,7 @@ export default function Home() {
     </div></section>
     </section>
     <section className="shell services-overview" id="services">
-      <div className="section-head"><h2>Featured freight services<span>.</span></h2><Link className="text-btn" to="/services">View all services <ArrowUpRight size={16}/></Link></div>
+      <div className="section-head"><h2>Featured services<span>.</span></h2><Link className="text-btn" to="/services">View all services <ArrowUpRight size={16}/></Link></div>
       <div className="service-cards featured-freight">
         {SERVICES.filter(service => service.code === 'REEFER' || service.code === 'FTL').map(service => {
           const refrigerated = service.code === 'REEFER';
@@ -73,6 +79,19 @@ export default function Home() {
             </Link>
           );
         })}
+      </div>
+      <div className="service-cards mt-4">
+        {deliveryServices.map(({ code, title, photo, icon: Icon, description }) => (
+          <Link key={code} className="service-card photo-card" to={'/services#' + code.toLowerCase()}>
+            <div className="card-photo"><img src={photo} alt="" loading="lazy" decoding="async"/></div>
+            <div className="card-tools"><Icon size={29} strokeWidth={1.6} aria-hidden="true"/><small>{code}</small></div>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <span className="mt-4 inline-flex items-center gap-2 font-semibold">
+              Service details <ArrowUpRight size={17} aria-hidden="true"/>
+            </span>
+          </Link>
+        ))}
       </div>
     </section>
     <section className="network coverage-band" aria-labelledby="coverage-title">
