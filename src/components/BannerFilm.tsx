@@ -42,7 +42,7 @@ export default function BannerFilm() {
   }, [enabled, failed]);
 
   return <figure className="hero-photo banner-film">
-    <img src="/freight.jpg" alt="" fetchPriority="high"/>
+    <img src="/hero-bridge.jpeg" alt="" fetchPriority="high"/>
     <video ref={videoRef} src={enabled || started ? '/freight-loop.mp4' : undefined}
       loop muted playsInline preload="none" aria-hidden="true"
       className={started && !failed ? 'has-frame' : ''}

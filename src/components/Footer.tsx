@@ -20,12 +20,13 @@ export default function Footer() {
     <footer className="border-t-[6px] border-signal bg-deep text-surface">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <Logo variant="reversed" />
+          <Logo />
           <p className="mt-4 max-w-sm text-sm text-ice/70">
-            Residential and commercial courier and LTL freight, out of Milwaukee, Wisconsin.
+            Residential and commercial courier and LTL freight, serving all 50 U.S. states.
             On the road since 2020.
           </p>
-          <p className="mono-label mt-6 text-ice/50">Milwaukee, WI &middot; Est. 2020</p>
+          <p className="mono-label mt-6 text-signal">Dispatcher</p>
+          <a href="tel:+14149288787" aria-label="Call dispatcher at 414-928-8787" className="inline-block py-2 text-lg font-semibold hover:underline">414-928-8787</a>
         </div>
 
         <nav aria-label="Services">
@@ -58,7 +59,7 @@ export default function Footer() {
       <div className="border-t border-ice/15">
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 md:flex-row md:items-center md:justify-between">
           <p className="mono-label text-ice/50">&copy; {new Date().getFullYear()} Lirio Transportation LLC</p>
-          <p className="mono-label text-ice/50">Freight &middot; Courier &middot; Milwaukee</p>
+          <p className="mono-label text-ice/50">Freight &middot; Courier &middot; Nationwide</p>
         </div>
       </div>
     </footer>

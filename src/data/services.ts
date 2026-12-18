@@ -5,9 +5,9 @@ export const SERVICES: ServiceEntry[] = [
     code: 'LTL',
     name: 'Less than truckload',
     description:
-      'Palletized freight that does not fill a trailer. We consolidate, route and deliver across Wisconsin and the Midwest on scheduled lanes.',
+      'Palletized freight that does not fill a trailer. We consolidate, route and deliver on scheduled lanes across the U.S..',
     bullets: [
-      'Same-day quotes and next-day metro pickup',
+      'Pickup windows confirmed by dispatch',
       'Pallet, crate and shrink-wrapped handling',
       'Liftgate and inside delivery available',
     ],
@@ -27,10 +27,10 @@ export const SERVICES: ServiceEntry[] = [
     code: 'NDS',
     name: 'National distribution services',
     description:
-      'One origin, many destinations. We run your regional distribution from Milwaukee to a multi-state delivery schedule.',
+      'One origin, many destinations. We coordinate pickups and multi-stop deliveries across all 50 states.',
     bullets: [
       'Multi-stop route planning from a single manifest',
-      'Weekly scheduled lanes to six states',
+      'Delivery schedules coordinated with each receiving site',
       'Proof of delivery on every stop',
     ],
   },
@@ -38,9 +38,9 @@ export const SERVICES: ServiceEntry[] = [
     code: 'ODD',
     name: 'On demand delivery',
     description:
-      'When it has to move today. Straight-through courier runs across the Milwaukee metro and point-to-point statewide.',
+      'When it has to move today. Request a direct courier run between pickup and delivery addresses.',
     bullets: [
-      'Dispatch within the hour, metro wide',
+      'Pickup timing confirmed for your route',
       'Direct drive, no cross-docking',
       'Photo and signature confirmation',
     ],

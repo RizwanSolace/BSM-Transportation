@@ -48,7 +48,7 @@ export default function Quote() {
         <p className="mono-label text-teal-brand">Get a quote</p>
         <h1 className="mt-2 text-5xl font-black md:text-6xl">Prepare a quote</h1>
         <p className="mt-3 max-w-xl leading-relaxed text-muted">
-          Gather your contact details, ZIP codes and freight information in one printable rate request.
+          Request pickup and delivery in any of the 50 U.S. states, including Alaska and Hawaii. Enter both ZIP codes and your shipment details to prepare a printable rate request.
         </p>
 
         {reference ? (
@@ -76,11 +76,9 @@ export default function Quote() {
                 {form.notes && <div className="col-span-2"><dt className="mono-label text-muted">Notes</dt><dd className="whitespace-pre-wrap break-words">{form.notes}</dd></div>}
                 </dl>
                 <div className="mt-5 border-t-2 border-dashed border-ink pt-4">
-                  <button type="button" disabled className="mono-label w-full cursor-default border-2 border-ink bg-signal px-4 py-3.5 text-ink">
-                    Quote has been sent
-                  </button>
-                  <p className="mt-3 text-sm text-muted">
-                  Your quote has been sent to dispatch. Reference: {reference}.{' '}
+                  <p className="text-sm">Your shipment summary is ready. Call dispatch to confirm pricing and availability.</p>
+                  <a className="primary-btn my-3" href="tel:+14149288787">Call dispatch at 414-928-8787</a>
+                  <p className="text-sm text-muted">
                   <button type="button" className="font-semibold text-teal-brand underline" onClick={() => window.print()}>Print or save PDF</button>{' · '}
                   <button
                     onClick={() => setReference(null)}
@@ -126,7 +124,7 @@ export default function Quote() {
               <div>
                 <label htmlFor="q-delivery" className="mono-label text-muted">Delivery ZIP *</label>
                 <input id="q-delivery" required inputMode="numeric" value={form.deliveryZip}
-                  onChange={set('deliveryZip')} className={`${inputCls} font-mono`} maxLength={10} placeholder="53703" />
+                  onChange={set('deliveryZip')} className={`${inputCls} font-mono`} maxLength={10} placeholder="96813" />
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="q-service" className="mono-label text-muted">Service *</label>
@@ -178,7 +176,7 @@ export default function Quote() {
             <span className="mono-label text-signal">Dispatch desk</span>
           </div>
           <dl className="space-y-5 px-4 py-5 text-sm">
-            <div><dt className="mono-label text-muted">Home terminal</dt><dd>Milwaukee, Wisconsin</dd></div>
+            <div><dt className="mono-label text-muted">Dispatcher</dt><dd><a href="tel:+14149288787" aria-label="Call dispatcher at 414-928-8787" className="inline-block py-1 font-semibold underline underline-offset-2">414-928-8787</a></dd></div>
             <div><dt className="mono-label text-muted">Dispatch hours</dt><dd>Monday–Friday, 7 am–5 pm CT</dd></div>
             <div><dt className="mono-label text-muted">Access details</dt><dd>Include dock hours, stairs and liftgate needs at both addresses.</dd></div>
           </dl>

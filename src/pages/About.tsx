@@ -7,7 +7,7 @@ export default function About() {
     <section className="shell inner-intro about-intro">
       <div><div className="eyebrow"><span className="slash"/> About Lirio</div>
       <h1>Milwaukee roots<span>.</span></h1>
-      <p>Lirio started in Milwaukee in 2020 with one truck and one dispatcher. Today our lanes reach across six states, carrying everything from a single refrigerator to a multi-stop load of palletized freight.</p></div><img src="/warehouse.jpg" alt="Pallet racks and packed cartons along a warehouse aisle"/>
+      <p>Lirio started in Milwaukee in 2020 with one truck and one dispatcher. Today we serve all 50 U.S. states, carrying everything from a single refrigerator to a multi-stop load of palletized freight.</p></div><img src="/warehouse.jpg" alt="Pallet racks and packed cartons along a warehouse aisle"/>
     </section>
     <section className="handoffs"><div className="shell"><div className="eyebrow"><span className="slash"/> How we work</div><h2>Pickup to handoff<span>.</span></h2>
       <div className="handoff-story"><img src="/handoff.webp" loading="lazy" decoding="async" alt="Delivery worker moving stacked cartons on a trolley outside a building"/><ol>{[

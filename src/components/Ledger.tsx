@@ -1,4 +1,4 @@
-export type Standard = { title: string; copy: string };
+﻿export type Standard = { title: string; copy: string };
 
 const STANDARDS: Standard[] = [
   {
@@ -7,7 +7,7 @@ const STANDARDS: Standard[] = [
   },
   {
     title: 'On the road since 2020',
-    copy: 'Our crews handle residential stairs, receiving windows and busy loading docks throughout Wisconsin.',
+    copy: 'Our crews handle residential stairs, receiving windows and busy loading docks.',
   },
   {
     title: 'One point of contact',
