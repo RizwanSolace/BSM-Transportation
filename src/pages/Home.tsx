@@ -1,7 +1,7 @@
 import ShippingProjects from '@/components/ShippingProjects';
 import BannerFilm from '@/components/BannerFilm';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Boxes, ClipboardList, PackageCheck, Route, Truck } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, ClipboardList, Snowflake, Route, Truck } from 'lucide-react';
 import Waybill from '@/components/Waybill';
 import { SERVICES } from '@/data/services';
 
@@ -17,8 +17,8 @@ export default function Home() {
     <section className="hero film-hero">
       <div className="hero-copy">
         <div className="eyebrow"><span className="status-dot" /> Serving all 50 U.S. states</div>
-        <h1><b className="title-mask"><b>Freight</b></b>{' '}<b className="title-mask"><em>nationwide.</em></b></h1>
-        <p>From a single appliance to a multi-stop freight run, our Milwaukee dispatch team coordinates pickups and deliveries across the United States.</p>
+        <h1><b className="title-mask"><b>Reefer loads.</b></b>{' '}<b className="title-mask"><em>Full truckload.</em></b></h1>
+        <p>Ship temperature-sensitive freight in a refrigerated trailer, or book a full trailer for your load. Get a rate from our nationwide dispatch team.</p>
         <div className="actions"><Link className="primary-btn" to="/quote">Request a rate <ArrowUpRight size={18}/></Link><a className="text-btn" href="#services">Explore services <ArrowDownRight size={16}/></a></div>
       </div>
       <BannerFilm/>
@@ -50,13 +50,30 @@ export default function Home() {
     </div></section>
     </section>
     <section className="shell services-overview" id="services">
-      <div className="eyebrow"><span className="slash"/> Our services</div>
-      <div className="section-head"><h2>What we move<span>.</span></h2><Link className="text-btn" to="/services">View all services <ArrowUpRight size={16}/></Link></div>
-      <div className="service-cards">{[
-        {i:0, photo:{src:'/pallet.webp', alt:'Forklift operator moving a wrapped load'}, icon:Boxes, title:'Palletized freight', text:'Ship crated goods and pallets across the U.S. without booking a full trailer.'},
-        {i:1, photo:{src:'/appliances.webp', alt:'Laundry appliances installed in a home utility room'}, icon:PackageCheck, title:'Home delivery', text:'Appliances carried inside and installed, with a delivery window confirmed by phone.'},
-        {i:3, photo:{src:'/courier.webp', alt:'Courier handling parcels at a delivery van'}, icon:Truck, title:'On-demand courier', text:'Point-to-point delivery for time-sensitive shipments.'}
-      ].map(({i,photo,icon: Icon,title,text})=><Link key={i} className="service-card photo-card" to={'/services#'+SERVICES[i].code.toLowerCase()}><div className="card-photo"><img {...photo} loading="lazy" decoding="async"/></div><div className="card-tools"><Icon size={29} strokeWidth={1.6}/><small>{SERVICES[i].code}</small></div><h3>{title}</h3><p>{text}</p><ArrowUpRight className="card-arrow" size={18}/></Link>)}</div>
+      <div className="section-head"><h2>Featured freight services<span>.</span></h2><Link className="text-btn" to="/services">View all services <ArrowUpRight size={16}/></Link></div>
+      <div className="service-cards featured-freight">
+        {SERVICES.filter(service => service.code === 'REEFER' || service.code === 'FTL').map(service => {
+          const refrigerated = service.code === 'REEFER';
+          const Icon = refrigerated ? Snowflake : Truck;
+          return (
+            <Link key={service.code} className="service-card photo-card" to="/quote"
+              state={{ draft: { service: `${service.code} — ${service.name}` } }}>
+              <div className="card-photo"><img
+                src={refrigerated ? '/distribution-docks.webp' : '/freight-cartons.webp'}
+                alt="" loading="lazy" decoding="async"
+              /></div>
+              <div className="card-tools"><Icon size={29} strokeWidth={1.6} aria-hidden="true"/></div>
+              <h3>{service.name}</h3>
+              <p>{refrigerated
+                ? 'Tell us what you are shipping and the temperature it needs from pickup to delivery.'
+                : 'Book dedicated trailer space for your shipment, from the first pallet to the last.'}</p>
+              <span className="mt-4 inline-flex items-center gap-2 font-semibold">
+                {refrigerated ? 'Get a reefer rate' : 'Get a truckload rate'} <ArrowUpRight size={17} aria-hidden="true"/>
+              </span>
+            </Link>
+          );
+        })}
+      </div>
     </section>
     <section className="network coverage-band" aria-labelledby="coverage-title">
       <div className="shell coverage-content">

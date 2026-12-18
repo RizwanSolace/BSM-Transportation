@@ -24,6 +24,16 @@
     example: 'An office receiving flat-packed desks that need to be assembled and placed in different rooms.',
     prepare: 'List the furniture models and carton count. Describe the final room layout, building access and any elevator reservation.',
   },
+  REEFER: {
+    need: 'Ship a temperature-controlled load',
+    example: 'A produce supplier shipping chilled pallets to a grocery distribution center.',
+    prepare: 'Include the product, required temperature range and units, pallet count, and pickup and receiving hours.',
+  },
+  FTL: {
+    need: 'Book a full trailer',
+    example: 'A manufacturer booking a dedicated trailer for a large outbound order.',
+    prepare: 'Include the pallet count, dimensions, total loaded weight and dock appointments. Mention any special trailer requirements.',
+  },
 };
 export type ServiceCode = keyof typeof shippingGuide;
 

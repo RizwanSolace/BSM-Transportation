@@ -56,4 +56,16 @@ export const SERVICES: ServiceEntry[] = [
       'Office and showroom scheduling available',
     ],
   },
+  {
+    code: 'REEFER',
+    name: 'Refrigerated freight (reefer)',
+    description: 'Ship temperature-sensitive freight in a refrigerated trailer. Give dispatch the required temperature range when requesting a rate.',
+    bullets: ['Temperature-controlled transport', 'Pickup and receiving appointments'],
+  },
+  {
+    code: 'FTL',
+    name: 'Full truckload',
+    description: 'Reserve the full trailer for your shipment, whether your freight fills the space or you need it to travel on its own.',
+    bullets: ['Dedicated trailer space', 'Load planning by pallet count and total weight'],
+  },
 ];

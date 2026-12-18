@@ -7,7 +7,7 @@ import { SERVICES } from '@/data/services';
 
 export default function Services() {
   return <main className="shell">
-    <section className="inner-intro"><div className="eyebrow"><span className="slash"/> Service catalogue</div><h1>Five ways we move it<span>.</span></h1><p>Choose a service by what you’re shipping, where it’s headed and what the crew needs to do when it arrives.</p>
+    <section className="inner-intro"><div className="eyebrow"><span className="slash"/> Service catalogue</div><h1>Shipping services<span>.</span></h1><p>Choose a service by what you’re shipping, where it’s headed and what the crew needs to do when it arrives.</p>
       <nav className="catalog-nav" aria-label="Jump to a service">{SERVICES.map(s=><a key={s.code} href={'#'+s.code.toLowerCase()}>{s.code}</a>)}</nav>
     </section>
     <ServiceFinder/>

@@ -1,6 +1,8 @@
 ﻿import type { ServiceCode } from '@/data/shippingGuide';
 
 export const servicePhotos = {
+  REEFER: { src: '/distribution-docks.webp', alt: 'Freight trailers at distribution loading bays' },
+  FTL: { src: '/freight-cartons.webp', alt: 'Palletized cartons ready for loading' },
   LTL: { src: '/freight-cartons.webp', alt: 'Cartons stacked on a pallet beside a warehouse forklift' },
   APP: { src: '/appliance-loading.webp', alt: 'Delivery worker guiding a boxed appliance onto a truck' },
   NDS: { src: '/distribution-docks.webp', alt: 'Overhead view of trailers lined up at distribution loading bays' },

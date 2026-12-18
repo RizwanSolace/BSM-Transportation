@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import Logo from '@/components/Logo';
 
 const SERVICE_LINKS = [
+  { label: 'Refrigerated freight (reefer)', to: '/services#reefer' },
+  { label: 'Full truckload (FTL)', to: '/services#ftl' },
   { label: 'LTL freight', to: '/services#ltl' },
   { label: 'Appliance delivery', to: '/services#app' },
   { label: 'National distribution', to: '/services#nds' },
